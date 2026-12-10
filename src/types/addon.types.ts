@@ -95,6 +95,13 @@ export interface AddonInfo {
    */
   description?: string;
   /**
+   * Bilingual AI-generated summary of the addon
+   */
+  aiSummary?: {
+    zh?: string;
+    en?: string;
+  };
+  /**
    * GitHub stars count
    */
   stars?: number;

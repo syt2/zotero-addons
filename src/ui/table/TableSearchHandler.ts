@@ -6,36 +6,47 @@
 import Fuse from "fuse.js";
 import type { AssociatedAddonInfo } from "../../types";
 
-const fuseOptions: ConstructorParameters<typeof Fuse<AssociatedAddonInfo>>[1] =
-  {
-    keys: [
-      {
-        name: "addonInfoName",
-        weight: 0.3,
-        getFn: (e) => e[0].name || "",
-      },
-      {
-        name: "addonName",
-        weight: 0.3,
-        getFn: (e) => e[1]["menu-name"] || "",
-      },
-      {
-        name: "addonInfoDescription",
-        weight: 0.2,
-        getFn: (e) => e[0].description || "",
-      },
-      {
-        name: "addonDescription",
-        weight: 0.2,
-        getFn: (e) => e[1]["menu-desc"] || "",
-      },
-    ],
-    includeScore: true,
-    threshold: 0.3,
-    ignoreLocation: true,
-    shouldSort: true,
-    isCaseSensitive: false,
-  };
+export const fuseOptions: ConstructorParameters<
+  typeof Fuse<AssociatedAddonInfo>
+>[1] = {
+  keys: [
+    {
+      name: "addonInfoName",
+      weight: 0.3,
+      getFn: (e) => e[0].name || "",
+    },
+    {
+      name: "addonName",
+      weight: 0.3,
+      getFn: (e) => e[1]["menu-name"] || "",
+    },
+    {
+      name: "addonInfoDescription",
+      weight: 0.15,
+      getFn: (e) => e[0].description || "",
+    },
+    {
+      name: "addonDescription",
+      weight: 0.15,
+      getFn: (e) => e[1]["menu-desc"] || "",
+    },
+    {
+      name: "addonAiSummaryZh",
+      weight: 0.15,
+      getFn: (e) => e[0].aiSummary?.zh || "",
+    },
+    {
+      name: "addonAiSummaryEn",
+      weight: 0.15,
+      getFn: (e) => e[0].aiSummary?.en || "",
+    },
+  ],
+  includeScore: true,
+  threshold: 0.3,
+  ignoreLocation: true,
+  shouldSort: true,
+  isCaseSensitive: false,
+};
 
 export class TableSearchHandler {
   private window: Window;

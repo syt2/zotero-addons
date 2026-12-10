@@ -15,6 +15,7 @@ import {
 } from "./addonInfo";
 import { HistoricalVersions } from "./historicalVersions";
 import { getString } from "../utils/locale";
+import { resolveAddonDescription } from "../utils/addonDescription";
 import { installAddonFrom, undoUninstall, uninstall } from "../services";
 import { config } from "../../package.json";
 import { getActiveWindow, isWindowAlive } from "../utils/window";
@@ -347,11 +348,34 @@ export class AddonInfoDetail {
     const description = win.document.querySelector(
       "#description",
     ) as HTMLLabelElement;
-    description.textContent =
-      localAddon?.description ??
-      releaseInfo?.description ??
-      addonInfo.description ??
+    const originalDescriptionText =
+      localAddon?.description?.trim() ||
+      releaseInfo?.description?.trim() ||
+      addonInfo.description?.trim() ||
       "";
+    const resolvedDescription = resolveAddonDescription(
+      addonInfo,
+      releaseInfo,
+      undefined,
+      localAddon?.description,
+    );
+    description.textContent = resolvedDescription;
+
+    const originalDescription = win.document.querySelector(
+      "#original-description",
+    ) as HTMLLabelElement | null;
+    if (originalDescription) {
+      if (
+        originalDescriptionText &&
+        originalDescriptionText !== resolvedDescription
+      ) {
+        originalDescription.textContent = originalDescriptionText;
+        originalDescription.hidden = false;
+      } else {
+        originalDescription.textContent = "";
+        originalDescription.hidden = true;
+      }
+    }
 
     this.uncompatibleDescription.hidden = true;
     if (releaseMatch?.eligibility === "previous-major") {

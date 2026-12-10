@@ -20,6 +20,7 @@ import type {
   ExtendedColumnOptions,
 } from "../../types";
 import { withTimeout } from "../../utils/async";
+import { resolveAddonDescription } from "../../utils/addonDescription";
 
 const RELATED_ADDONS_TIMEOUT_MS = 3000;
 
@@ -81,8 +82,7 @@ export class TableDataTransformer {
         const releaseMatch = displayAddonReleaseInfo(addonInfo);
         const releaseInfo = releaseMatch?.release;
         result["menu-name"] = releaseInfo?.name ?? addonInfo.name;
-        result["menu-desc"] =
-          releaseInfo?.description ?? addonInfo.description ?? "";
+        result["menu-desc"] = resolveAddonDescription(addonInfo, releaseInfo);
         result["menu-star"] =
           addonInfo.stars === 0
             ? "0"
