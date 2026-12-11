@@ -67,6 +67,7 @@ type="text/css"?>
       }
 
       .list-viewport {
+        position: relative;
         width: 100%;
         overflow: hidden;
       }
@@ -76,6 +77,29 @@ type="text/css"?>
         width: 100%;
         overflow-x: hidden;
         overflow-y: scroll;
+      }
+
+      #table-empty-state {
+        position: absolute;
+        top: 40px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        text-align: center;
+        font-size: 13px;
+        color: CanvasText;
+        opacity: 0.68;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      #table-empty-state[hidden] {
+        display: none;
       }
 
       #footer-search-group {
@@ -322,6 +346,7 @@ type="text/css"?>
         <div id="listContainerPlaceholder"></div>
         <div id="listContainerColumnMenuPlaceholder"></div>
         <div id="table-container"></div>
+        <div id="table-empty-state" hidden="true"></div>
       </div>
     </div>
     <div
@@ -369,7 +394,12 @@ type="text/css"?>
       <groupbox id="customSource-container">
         <div class="footer-filter-group">
           <label data-l10n-id="customSource"></label>
-          <html:input type="text" id="customSourceInput"></html:input>
+          <html:input
+            type="text"
+            id="customSourceInput"
+            data-l10n-id="custom-source-input"
+            data-l10n-attrs="placeholder"
+          ></html:input>
         </div>
       </groupbox>
 

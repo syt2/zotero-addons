@@ -92,3 +92,53 @@ test("stable all-addons mode remains a single full index", () => {
     [source.api],
   );
 });
+
+const { currentSource, Sources } = await jiti.import(
+  "../src/utils/configuration.ts",
+);
+const { buildXpiDownloadUrlsFromGitHub, xpiDownloadUrlList } =
+  await jiti.import("../src/utils/xpiDownloadUrls.ts");
+
+test("removed ghproxynet source is absent from Sources and falls back to source-auto", () => {
+  assert.equal(
+    Sources.some((s) => s.id === "source-zotero-scraper-ghproxynet"),
+    false,
+  );
+
+  let savedSource = "source-zotero-scraper-ghproxynet";
+  const prevPrefs = globalThis.Zotero.Prefs;
+  globalThis.Zotero.Prefs = {
+    get: (key) => (key.endsWith(".source") ? savedSource : false),
+    set: (key, val) => {
+      if (key.endsWith(".source")) savedSource = String(val);
+    },
+  };
+
+  try {
+    const resolved = currentSource();
+    assert.equal(resolved.id, "source-auto");
+    assert.equal(savedSource, "source-auto");
+  } finally {
+    globalThis.Zotero.Prefs = prevPrefs;
+  }
+});
+
+test("XPI download URLs exclude ghproxy.net from generated and supplied lists", () => {
+  const generated = buildXpiDownloadUrlsFromGitHub(
+    "https://github.com/owner/repo/releases/download/v1.0.0/addon.xpi",
+  );
+  assert.equal("ghProxyNet" in generated, false);
+
+  const list = xpiDownloadUrlList({
+    github: "https://github.com/owner/repo/releases/download/v1.0.0/addon.xpi",
+    ghProxy:
+      "https://gh-proxy.org/https://github.com/owner/repo/releases/download/v1.0.0/addon.xpi",
+    ghProxyNet:
+      "https://ghproxy.net/https://github.com/owner/repo/releases/download/v1.0.0/addon.xpi",
+  });
+  assert.equal(
+    list.some((url) => url.includes("ghproxy.net")),
+    false,
+  );
+  assert.equal(list.length, 2);
+});

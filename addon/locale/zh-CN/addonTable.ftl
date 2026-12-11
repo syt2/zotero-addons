@@ -17,3 +17,5 @@ hideToolbarEntrance =
 search-field =
     .placeholder = 关键字搜索
     .aria-label = 关键字搜索
+custom-source-input =
+    .placeholder = 输入 JSON 源地址，如 https://.../addon_infos.json

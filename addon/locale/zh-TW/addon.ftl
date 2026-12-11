@@ -122,3 +122,8 @@ showCompatibleAddons = 僅相容版本
 showAllAddons = 顯示所有外掛
 filterByTag = 標籤：
 addonScope = 相容性：
+
+empty-state-switch-source = 暫無外掛資料，可嘗試重新整理或切換下方資料來源
+empty-state-custom-empty = 請在下方輸入自訂來源網址，或切換其他資料來源
+empty-state-custom-failed = 自訂來源載入失敗，請檢查網址或切換下方資料來源
+empty-state-no-match = 沒有符合的外掛

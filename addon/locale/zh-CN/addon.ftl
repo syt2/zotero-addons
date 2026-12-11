@@ -122,3 +122,8 @@ showCompatibleAddons = 仅兼容版本
 showAllAddons = 显示所有插件
 filterByTag = 标签：
 addonScope = 兼容性：
+
+empty-state-switch-source = 暂无插件数据，可尝试刷新或切换下方数据源
+empty-state-custom-empty = 请在下方输入自定义源地址，或切换其他数据源
+empty-state-custom-failed = 自定义源加载失败，请检查地址或切换下方数据源
+empty-state-no-match = 没有匹配的插件

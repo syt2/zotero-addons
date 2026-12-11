@@ -10,7 +10,6 @@ export type SourceID =
   | "source-zotero-scraper-gitee"
   | "source-zotero-scraper-ghproxy"
   | "source-zotero-scraper-ghfast"
-  | "source-zotero-scraper-ghproxynet"
   | "source-zotero-scraper-jsdelivr"
   | "source-custom";
 
@@ -65,12 +64,6 @@ export const Sources: Readonly<Readonly<Source>[]> = <const>[
     api: "https://ghfast.top/https://raw.githubusercontent.com/syt2/zotero-addons-scraper/publish/addon_infos.json",
     versionedApi:
       "https://ghfast.top/https://raw.githubusercontent.com/syt2/zotero-addons-scraper/publish/addon_infos_{zoteroMajor}.json",
-  },
-  {
-    id: "source-zotero-scraper-ghproxynet",
-    api: "https://ghproxy.net/https://raw.githubusercontent.com/syt2/zotero-addons-scraper/publish/addon_infos.json",
-    versionedApi:
-      "https://ghproxy.net/https://raw.githubusercontent.com/syt2/zotero-addons-scraper/publish/addon_infos_{zoteroMajor}.json",
   },
   {
     id: "source-custom",
@@ -189,6 +182,10 @@ export function currentSource(): Readonly<
       return match;
     }
     return withResolvedApis(match);
+  }
+  setPref("source", "source-auto");
+  if (autoSource()) {
+    return withResolvedApis(autoSource()!);
   }
   return Sources[0];
 }

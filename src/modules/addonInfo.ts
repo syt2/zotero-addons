@@ -91,9 +91,6 @@ export function xpiDownloadUrls(
     case "source-zotero-scraper-ghfast":
       firstElement = downloadsURLs.ghFast;
       break;
-    case "source-zotero-scraper-ghproxynet":
-      firstElement = downloadsURLs.ghProxyNet;
-      break;
     case "source-zotero-scraper-jsdelivr":
       firstElement = downloadsURLs.jsdeliver;
       break;
@@ -725,7 +722,6 @@ export function isScraperSource(): boolean {
     sourceID === "source-zotero-scraper-gitee" ||
     sourceID === "source-zotero-scraper-ghproxy" ||
     sourceID === "source-zotero-scraper-ghfast" ||
-    sourceID === "source-zotero-scraper-ghproxynet" ||
     sourceID === "source-zotero-scraper-jsdelivr"
   );
 }
@@ -756,8 +752,6 @@ function buildReleaseCacheUrl(repo: string): string | undefined {
       return `https://gh-proxy.org/https://raw.githubusercontent.com/syt2/zotero-addons-scraper/refs/heads/publish/release_cache/${encodedRepo}.json`;
     case "source-zotero-scraper-ghfast":
       return `https://ghfast.top/https://raw.githubusercontent.com/syt2/zotero-addons-scraper/refs/heads/publish/release_cache/${encodedRepo}.json`;
-    case "source-zotero-scraper-ghproxynet":
-      return `https://ghproxy.net/https://raw.githubusercontent.com/syt2/zotero-addons-scraper/refs/heads/publish/release_cache/${encodedRepo}.json`;
     default:
       return undefined;
   }
@@ -838,9 +832,6 @@ export function historicalReleaseDownloadUrls(
       break;
     case "source-zotero-scraper-ghfast":
       firstElement = urls.ghFast;
-      break;
-    case "source-zotero-scraper-ghproxynet":
-      firstElement = urls.ghProxyNet;
       break;
     case "source-zotero-scraper-jsdelivr":
     case "source-zotero-scraper-gitee":

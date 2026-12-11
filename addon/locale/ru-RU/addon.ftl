@@ -122,3 +122,8 @@ showCompatibleAddons = Только совместимые
 showAllAddons = Показать все дополнения
 filterByTag = Теги:
 addonScope = Совместимость:
+
+empty-state-switch-source = No add-ons loaded. Try refreshing or switching sources below.
+empty-state-custom-empty = Enter a custom source URL below, or switch sources.
+empty-state-custom-failed = Failed to load custom source. Check the URL or switch sources.
+empty-state-no-match = No matching add-ons

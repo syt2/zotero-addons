@@ -17,3 +17,5 @@ hideToolbarEntrance =
 search-field =
     .placeholder = Zoeken
     .aria-label = Zoeken
+custom-source-input =
+    .placeholder = Enter source JSON URL (e.g. https://.../addon_infos.json)

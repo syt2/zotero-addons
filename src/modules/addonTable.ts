@@ -553,7 +553,6 @@ export class AddonTable {
         id: `sources`,
         attributes: {
           value: currentSource().id,
-          native: "true",
         },
         styles: {
           cursor: "pointer",
@@ -588,6 +587,9 @@ export class AddonTable {
         children: [
           {
             tag: "menupopup",
+            attributes: {
+              nonnative: "true",
+            },
             children: Sources.map((source) => ({
               tag: "menuitem",
               attributes: {
@@ -1050,6 +1052,11 @@ export class AddonTable {
     const refreshButton =
       this.window?.document.querySelector<HTMLButtonElement>("#refresh");
     const animationId = ++this.refreshAnimationId;
+    const emptyState =
+      this.window?.document.querySelector<HTMLElement>("#table-empty-state");
+    if (emptyState && this.baseAddonInfos.length === 0) {
+      emptyState.setAttribute("hidden", "true");
+    }
     if (refreshButton) {
       refreshButton.disabled = true;
       refreshButton.setAttribute("status", "animate");
@@ -1285,6 +1292,8 @@ export class AddonTable {
     } catch (error) {
       ztoolkit.log(`failed to render add-on table: ${error}`);
       return;
+    } finally {
+      this.updateEmptyState();
     }
 
     const applyChips = this.applyTagCellChips;
@@ -1299,6 +1308,30 @@ export class AddonTable {
         }
       }, 0);
     });
+  }
+
+  private static updateEmptyState() {
+    const emptyState =
+      this.window?.document.querySelector<HTMLElement>("#table-empty-state");
+    if (!emptyState) {
+      return;
+    }
+    if (this.addonInfos.length > 0) {
+      emptyState.textContent = "";
+      emptyState.setAttribute("hidden", "true");
+      return;
+    }
+
+    if (this.baseAddonInfos.length > 0) {
+      emptyState.textContent = getString("empty-state-no-match");
+    } else if (currentSource().id === "source-custom") {
+      emptyState.textContent = customSourceApi().trim()
+        ? getString("empty-state-custom-failed")
+        : getString("empty-state-custom-empty");
+    } else {
+      emptyState.textContent = getString("empty-state-switch-source");
+    }
+    emptyState.removeAttribute("hidden");
   }
 
   private static async outdateAddons() {

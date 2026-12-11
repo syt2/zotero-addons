@@ -3,10 +3,9 @@ import type { XpiDownloadUrls } from "../types";
 export const XPI_PROXY_BASE_URLS = {
   ghProxy: "https://gh-proxy.org/",
   ghFast: "https://ghfast.top/",
-  ghProxyNet: "https://ghproxy.net/",
 } as const;
 
-const LOCAL_XPI_MIRROR_KEYS = ["ghFast", "ghProxyNet"] as const;
+const LOCAL_XPI_MIRROR_KEYS = ["ghFast"] as const;
 
 /**
  * Check whether a URL can be used as a remote XPI download URL.
@@ -55,7 +54,6 @@ export function buildXpiDownloadUrlsFromGitHub(
       "$1kkgithub.com",
     ),
     ghFast: `${XPI_PROXY_BASE_URLS.ghFast}${normalizedUrl}`,
-    ghProxyNet: `${XPI_PROXY_BASE_URLS.ghProxyNet}${normalizedUrl}`,
   };
 }
 
@@ -86,11 +84,20 @@ export function completeXpiDownloadUrls(
 /**
  * Return usable, de-duplicated download candidates in object insertion order.
  */
+function isBlockedMirrorUrl(url: string): boolean {
+  try {
+    return new URL(url).hostname.toLowerCase() === "ghproxy.net";
+  } catch {
+    return false;
+  }
+}
+
 export function xpiDownloadUrlList(downloadUrls: XpiDownloadUrls): string[] {
   return Array.from(
     new Set(
-      Object.values(downloadUrls).filter((url): url is string =>
-        isUsableXpiDownloadUrl(url),
+      Object.values(downloadUrls).filter(
+        (url): url is string =>
+          isUsableXpiDownloadUrl(url) && !isBlockedMirrorUrl(url),
       ),
     ),
   );
